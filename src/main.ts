@@ -28,7 +28,7 @@ Requirements:
 
 */
 
-import
+import "bootstrap/dist/css/bootstrap.min.css";
  const API_URL = "http://localhost:3000/children";
   const today = document.getElementById("today-select");
   var noDaySelectedYet = true;
