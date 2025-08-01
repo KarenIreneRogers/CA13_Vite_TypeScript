@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + TS</title>
+  </head>
+  <body>
+
+    <div class="container mt-3">
+    <h2 class="display-2">Vacation Bible School</h2>
+    <h4 class="display-4">Enrollment and Attendance</h4>
+    <h4 class="display-4">Third Grade Class</h4>
+    <form class="select-day mb-3" id="formSelectDay">
+      <label for="select-day">Select day to take attendance</label>
+      <select class="form-select mb-3 select-day" id="today-select"> 
+        <!-- These options will be loaded from API as Monday - Friday  -->
+      </select>
+      <input type="submit" class="select-day" id="setDay"></input>           
+    </form> 
+    <br>
+
+    <form class="input-group mb-3" id="formAddChild">
+      <input type="text" id="newChild" class="form-control" placeholder="Add a new child" />
+      <button type="submit" class="btn btn-primary" id="addChild">Add</button>
+    </form>
+    <br>
+
+    <ul class="list-group" id="classList">
+      <!-- List of students will be loaded from API -->
+    </ul>
+  </div>
+
+ 
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "children": [
+    {
+      "id": "1",
+      "childName": "Suzy",
+      "attendance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "2",
+      "childName": "Jenny",
+      "attendance": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "3",
+      "childName": "Jimmy",
+      "attendance": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "264a",
+      "childName": "Theresa",
+      "attendance": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "0565",
+      "childName": "John",
+      "attendance": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ]
+    }
+  ]
+}
