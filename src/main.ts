@@ -29,7 +29,16 @@ Requirements:
 */
 
 import "bootstrap/dist/css/bootstrap.min.css";
- const API_URL = "http://localhost:3000/children";
+import "./style.css";
+import "./styles.css";
+
+type Child = {
+  id: number
+  childName: string
+  attendance: array
+} ;
+
+ const API_URL = "http://localhost:3005/children";
   const today = document.getElementById("today-select");
   var noDaySelectedYet = true;
   var todayString = today.value;
@@ -38,7 +47,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
     todayString = "Monday";
  } */
   console.log("Running through initialization section  " +todayString + " !");
-  var todayNum = 0;
+  var todayNum: number = 0;
 
 $(document).ready(function () {
  
@@ -57,7 +66,7 @@ $(document).ready(function () {
 
 
   // Function to add a child to the API
-async function addChild(childName) {
+async function addChild(childName: string) {
 
   console.log("name = " + childName);
     try{
@@ -83,7 +92,7 @@ async function addChild(childName) {
 
 
   // Function to update a child's attendance for today in the API
-  async function updateTodaysAttendance(id, updates) {
+  async function updateTodaysAttendance(id: number, updates) {
     try{
       const response = await fetch(`${API_URL}/${id}`, {
         method: "PATCH",
@@ -101,7 +110,7 @@ async function addChild(childName) {
   }
   
   // Function to delete a child from the API
-  async function deleteChild(id) {
+  async function deleteChild(id: number) {
     try{
       await fetch(`${API_URL}/${id}`,{
         method: "DELETE",
@@ -126,7 +135,7 @@ async function addChild(childName) {
     const children = await fetchChildren();
   
     // Loop through the children array and append each child to the classList with buggons for Edit and Delete
-    children.forEach(function(child) {
+    children.forEach(function(child: Child) {
       let studentInClass = ` 
         <li class="list-group-item d-flex justify-content-between align-items-center">
           <span class="child-text">${child.childName}</span>
@@ -148,11 +157,11 @@ async function addChild(childName) {
 
   // Call the render function
   console.log(todayString + " is from just before render")
-  fillInDayOptions(todayString);
+  fillInDayOptions();
   render();
 
   // Add a new student
-  $("#formAddChild").submit(async function(event) {
+  $("#formAddChild").submit(async function(event: Event) {
     event.preventDefault();   // Stops the page from refreshing and losing data
     let childNameText = $("#newChild").val().trim();
 
@@ -172,7 +181,7 @@ async function addChild(childName) {
 
 
   // Toggle attendance flag for a specific child
-  $(document).on("click",".childAttendedToday", async function(event) {
+  $(document).on("click",".childAttendedToday", async function(event: Event) {
     event.preventDefault();
     const childId = $(this).data("id");
     
@@ -208,8 +217,8 @@ async function addChild(childName) {
 
   // Update the today variable
   // Convert today name to number
-  function getTodayNum(todayString) {
-    let todayNum = 0;
+  function getTodayNum(todayString: string) {
+
 
     switch(todayString) {
       case "Monday":
@@ -232,7 +241,7 @@ async function addChild(childName) {
   }
 
     // Set day to take attendance
-  $("#formSelectDay").submit(async function(event) {
+  $("#formSelectDay").submit(async function(event: Event) {
     event.preventDefault();   // Stops the page from refreshing and losing data
     noDaySelectedYet=false;   // Set flag to prevent todayString from being reset to Monday
      console.log("I got to here!!!");
@@ -246,11 +255,11 @@ async function addChild(childName) {
   function fillInDayOptions() {
     $("#today-select").empty();  // Clear the options for days to be selected then refill them
     let selectionOptions = `
-      <option id="day-0" value="Monday" ${todayString==="Monday" ? selected="selected" : "" }  >Monday</option>
-      <option id="day-1" value="Tuesday" ${todayString==="Tuesday" ? selected="selected" : "" } >Tuesday</option>
-      <option id="day-2" value="Wednesday" ${todayString==="Wednesday" ? selected="selected" : "" } >Wednesday</option>
-      <option id="day-3" value="Thursday" ${todayString==="Thursday" ? selected="selected" : "" } >Thursday</option>
-      <option id="day-4" value="Friday" ${todayString==="F=riday" ? selected="selected" : "" } >Friday</option>  `;
+      <option id="day-0" value="Monday" ${todayString==="Monday" ? "selected " : "" }  >Monday</option>
+      <option id="day-1" value="Tuesday" ${todayString==="Tuesday" ? "selected " : "" } >Tuesday</option>
+      <option id="day-2" value="Wednesday" ${todayString==="Wednesday" ? "selected " : "" } >Wednesday</option>
+      <option id="day-3" value="Thursday" ${todayString==="Thursday" ? "selected " : "" } >Thursday</option>
+      <option id="day-4" value="Friday" ${todayString==="Friday" ? "selected " : "" } >Friday</option>  `;
     $("#today-select").append(selectionOptions);
     
     return
