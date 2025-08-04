@@ -8,7 +8,7 @@
         false,
         false,
         false,
-        false
+        true
       ]
     },
     {
@@ -19,7 +19,7 @@
         true,
         true,
         false,
-        false
+        true
       ]
     },
     {
@@ -41,7 +41,7 @@
         false,
         true,
         false,
-        false
+        true
       ]
     },
     {
@@ -50,9 +50,53 @@
       "attendance": [
         false,
         false,
-        true,
+        false,
         false,
         false
+      ]
+    },
+    {
+      "id": "0f7e",
+      "childName": "George",
+      "attendance": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "da41",
+      "childName": "Sam",
+      "attendance": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "fbad",
+      "childName": "Tom",
+      "attendance": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "0695",
+      "childName": "jkl;",
+      "attendance": [
+        false,
+        false,
+        true,
+        false,
+        true
       ]
     }
   ]

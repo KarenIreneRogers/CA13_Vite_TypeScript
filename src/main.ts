@@ -35,22 +35,41 @@ import "./styles.css";
 type Child = {
   id: number
   childName: string
-  attendance: array
+  attendance: Array<boolean>
 } ;
+  
+const API_URL = "http://localhost:3005/children";
+const todaySelect: HTMLSelectElement = document.getElementById("today-select") as HTMLSelectElement;
+const daySelectionDiv: HTMLSelectElement = document.getElementById("day-selection") as HTMLSelectElement;
+const classList: HTMLSelectElement = document.getElementById("class-list") as HTMLSelectElement;
+const addChildClick: HTMLSelectElement = document.getElementById("add-child-button") as HTMLSelectElement;
+const submitDaySelection: HTMLSelectElement = document.getElementById("submit-day-button") as HTMLSelectElement;
+const childAdditionDiv: HTMLSelectElement = document.getElementById("child-addition") as HTMLSelectElement;
+const newChild: HTMLSelectElement = document.getElementById("new-child") as HTMLSelectElement;
 
- const API_URL = "http://localhost:3005/children";
-  const today = document.getElementById("today-select");
+
+// Event listener for submit day selection button
+submitDaySelection.addEventListener("click", (event) => {
+  onSetDayButtonClick(event);
+})
+
+// Event listener for adding a child
+addChildClick.addEventListener("click",(event) => {
+  onAddChildClick(event)
+});
+ 
+ var todayString = "Monday";  // Hardwire Monday to start with
+
+
+ 
+  todaySelect.addEventListener('change',(event) => {
+    const value = (event.target as HTMLSelectElement).value;
+    todayString =value;
+  })
   var noDaySelectedYet = true;
-  var todayString = today.value;
- // let todayString = $(`#today-select:selected`).val();
-/*  if(noDaySelectedYet) {
-    todayString = "Monday";
- } */
+ 
   console.log("Running through initialization section  " +todayString + " !");
   var todayNum: number = 0;
-
-$(document).ready(function () {
- 
 
   // Function to fetch all children from the API
   async function fetchChildren() {
@@ -129,15 +148,18 @@ async function addChild(childName: string) {
   // Function to render the list of children
   async function render() {
     // Clear the current list
-    $("#classList").empty();
+    classList.innerHTML = "";
 
     // Fetch children from API
     const children = await fetchChildren();
   
-    // Loop through the children array and append each child to the classList with buggons for Edit and Delete
+    // Loop through the children array and append each child to the classList with buttons for Edit and Delete
     children.forEach(function(child: Child) {
-      let studentInClass = ` 
-        <li class="list-group-item d-flex justify-content-between align-items-center">
+      const studentLi= document.createElement("li");
+  
+      studentLi.className =  "list-group-item d-flex justify-content-between align-items-center"
+
+      studentLi.innerHTML = `
           <span class="child-text">${child.childName}</span>
           <div class="attendance-buttons">
             <button class="btn-sm attendMonday ${child.attendance[0] ? "btn-success" : "btn"}">Mon</button>
@@ -147,54 +169,71 @@ async function addChild(childName: string) {
             <button class="btn-sm attendFriday ${child.attendance[4] ? "btn-success" : "btn"}">Fri</button>
           </div>
           <div>
-            <button class="btn btn-sm btn-primary childAttendedToday" data-id="${child.id}">In Attendance</button>
-            <button class="btn btn-sm btn-danger deleteChild" data-id="${child.id}">Delete</button>
+            <button id="attend-button" class="btn btn-sm btn-primary childAttendedToday" data-id="${child.id}">In Attendance</button>
+            <button id = "delete-button"   class="btn btn-sm btn-danger deleteChild" data-id="${child.id}">Delete</button>
           </div>
         </li>`;
-      $("#classList").append(studentInClass);
+      
+      // Set up event listener for the attend-button
+      studentLi.querySelector("#attend-button")?.addEventListener("click", () => {
+        toggleAttendanceFlag(child);
+      })
+
+      // Set up event listener for the delete-button
+      studentLi.querySelector("#delete-button")?.addEventListener("click", async () => {
+        const success = await deleteChild(child.id);
+        if(success) {
+          render();  // Re-render the list
+        }
+        
+
+      } )
+      classList.appendChild(studentLi);
     })
   }
 
-  // Call the render function
+  // Call the render function at startup
   console.log(todayString + " is from just before render")
   fillInDayOptions();
   render();
 
   // Add a new student
-  $("#formAddChild").submit(async function(event: Event) {
+ 
+ 
+ async function onAddChildClick(event: Event) {
     event.preventDefault();   // Stops the page from refreshing and losing data
-    let childNameText = $("#newChild").val().trim();
+    let childNameText = newChild.value.trim();
 
     console.log(childNameText);
 
     if (childNameText !== ""){
       const newChildAdded = await addChild(childNameText);
       if(newChildAdded) {
-        $("#newChild").val("");
+        newChild.value="";
         render();   // New child on the list, re-render
       }
     } else {
       alert("Please enter the child's name");
     }
-  });
+  }
 
 
 
   // Toggle attendance flag for a specific child
-  $(document).on("click",".childAttendedToday", async function(event: Event) {
-    event.preventDefault();
-    const childId = $(this).data("id");
+  async function toggleAttendanceFlag(child: Child) {
+   // event.preventDefault();
+   // const childId = $(this).data("id");
     
      console.log(todayString + " from beginning of toggle");
-    const attendedTodayButton = $(this).closest("li").find(`.attend${todayString}`);
-    const attendedToday = attendedTodayButton.hasClass("btn-success");
+    //const attendedTodayButton = $(this).closest("li").find(`.attend${todayString}`);
+    //const attendedToday = attendedTodayButton.hasClass("btn-success");
     
-    const response = await fetch(`${API_URL}/${childId}`);
-    const child = await response.json();
+    //const response = await fetch(`${API_URL}/${childId}`);
+    //const child = await response.json();
     const attendanceArray=child.attendance;
-
-    attendanceArray[getTodayNum(todayString)] = !attendedToday;  // This is where the toggling happens!
-    const success = await updateTodaysAttendance(childId, {attendance: attendanceArray}); // Wait for API to update
+    todayNum = getTodayNum(todayString);
+    attendanceArray[todayNum] = attendanceArray[todayNum] ? false: true;  // This is where the toggling happens!
+    const success = await updateTodaysAttendance(child.id, {attendance: attendanceArray}); // Wait for API to update
 
      console.log(todayString + " from end of toggle" + noDaySelectedYet);
     if(success) {
@@ -203,17 +242,17 @@ async function addChild(childName: string) {
        console.log(todayString + " from very end of toggle"+ noDaySelectedYet);
 
       return;
-  });
+  };
 
 
-  // Delete a child
+  /* // Delete a child
   $(document).on("click", ".deleteChild", async function() {
     const childId = $(this).data("id");
     const success = await deleteChild(childId);
     if(success) {
       render();  // Re-render the list
     }
-  });
+  }); */
 
   // Update the today variable
   // Convert today name to number
@@ -241,28 +280,29 @@ async function addChild(childName: string) {
   }
 
     // Set day to take attendance
-  $("#formSelectDay").submit(async function(event: Event) {
+   
+ 
+  function onSetDayButtonClick(event: Event) {
+  //$("#formSelectDay").on("click", async function(event: Event) {
     event.preventDefault();   // Stops the page from refreshing and losing data
-    noDaySelectedYet=false;   // Set flag to prevent todayString from being reset to Monday
+    //noDaySelectedYet=false;   // Set flag to prevent todayString from being reset to Monday
      console.log("I got to here!!!");
-   // todayString = $(`#today-select`).val();
-    todayString = today.value;
+    //todayString = $(`#today-select`).val();
+   // todayString = today.value;
     console.log(todayString);
     fillInDayOptions();
-    return;
-  });
+  }
  
   function fillInDayOptions() {
-    $("#today-select").empty();  // Clear the options for days to be selected then refill them
-    let selectionOptions = `
+    todaySelect.innerHTML = "";  // Clear the options for days to be selected then refill them
+    const optionsDiv = document.createElement("div");
+    optionsDiv.innerHTML = `
       <option id="day-0" value="Monday" ${todayString==="Monday" ? "selected " : "" }  >Monday</option>
       <option id="day-1" value="Tuesday" ${todayString==="Tuesday" ? "selected " : "" } >Tuesday</option>
       <option id="day-2" value="Wednesday" ${todayString==="Wednesday" ? "selected " : "" } >Wednesday</option>
       <option id="day-3" value="Thursday" ${todayString==="Thursday" ? "selected " : "" } >Thursday</option>
       <option id="day-4" value="Friday" ${todayString==="Friday" ? "selected " : "" } >Friday</option>  `;
-    $("#today-select").append(selectionOptions);
-    
-    return
+    todaySelect.appendChild(optionsDiv);
   } 
 
-}) // End of document.ready function
+//}) // End of document.ready function

@@ -12,27 +12,30 @@
     <h2 class="display-2">Vacation Bible School</h2>
     <h4 class="display-4">Enrollment and Attendance</h4>
     <h4 class="display-4">Third Grade Class</h4>
-    <form class="select-day mb-3" id="formSelectDay">
-      <label for="select-day">Select day to take attendance</label>
-      <select class="form-select mb-3 select-day" id="today-select"> 
-        <!-- These options will be loaded from API as Monday - Friday  -->
-      </select>
-      <input type="submit" class="select-day" id="setDay"></input>           
-    </form> 
+    <div class = "day-selection">
+      <form class="select-day mb-3" id="formSelectDay">
+        <label for="select-day">Select day to take attendance</label>
+        <select class="form-select mb-3 select-day" id="today-select"> 
+          <!-- These options will be loaded from API as Monday - Friday  -->
+        </select>
+        <button  class="btn btn-secondary" id="submit-day-button">Submit</button>           
+      </form>
+    </div> 
     <br>
-
-    <form class="input-group mb-3" id="formAddChild">
-      <input type="text" id="newChild" class="form-control" placeholder="Add a new child" />
-      <button type="submit" class="btn btn-primary" id="addChild">Add</button>
-    </form>
+    <div class="child-addition">
+      <form class="input-group mb-3" id="formAddChild">
+        <input type="text" id="new-child" class="form-control" placeholder="Add a new child" />
+        <!-- <button type="submit" class="btn btn-primary" id="addChild" onclick="onAddChildClick(event)">Add</button> -->
+        <button  class="btn btn-primary form-control" id="add-child-button">Add</button>
+      </form>
+    </div>
     <br>
-
-    <ul class="list-group" id="classList">
-      <!-- List of students will be loaded from API -->
-    </ul>
+    <div class="class-listing">
+      <ul class="list-group" id="class-list">
+        <!-- List of students will be loaded from API -->
+      </ul>
+    </div>
   </div>
-
- 
-    <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
